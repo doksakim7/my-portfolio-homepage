@@ -1,0 +1,20 @@
+/* 메인 페이지 전용 */
+
+/* 대표 사진: 액자형 카드 */
+.featured-photo {
+    max-width: 720px;
+    margin: 0 auto 16px;                              /* 가운데 정렬 */
+    padding: 12px 12px 0;                             /* 액자처럼 보이는 안쪽 여백 */
+}
+
+.featured-photo img {
+    display: block;
+    width: 100%;
+    height: auto;           /* 비율 유지 */
+}
+
+.featured-photo figcaption {
+    padding: 12px 0;
+    color: #222;        /* 밝은 액자 위에는 어두운 글자 */
+    text-align: center;
+}

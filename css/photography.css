@@ -1,0 +1,62 @@
+/* 사진 페이지 전용 */
+
+/* 패딩을 흰 테두리처럼 사용하며, 사진 비율은 그대로 유지 */
+.photo-frame {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 12px;
+}
+
+.photo-frame figcaption {
+    padding-top: 12px;
+    color: #222;
+    text-align: center;
+}
+
+/* 전시 작품: 왼쪽 사진, 오른쪽 설명 */
+.work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+}
+
+.work img,
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;           /* 비율 유지 */
+}
+
+.work-when {
+    margin: 0;
+    opacity: 0.7;
+}
+
+/* 갤러리: 세로로 흐르는 2열 */
+.gallery {
+    columns: 2;
+    column-gap: 16px;
+}
+
+.gallery figure {
+    margin: 0 0 16px;
+    break-inside: avoid;    /* 사진과 설명이 다른 열로 나뉘지 않게 */
+}
+
+.gallery figcaption:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .work {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        columns: 1;
+    }
+}

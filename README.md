@@ -69,13 +69,18 @@ my-portfolio-homepage/
 │   ├── photography.html
 │   └── contact.html
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   ├── home.css
+│   ├── about.css
+│   ├── projects.css
+│   ├── photography.css
+│   └── contact.css
 ├── js/
 │   └── common.js
 └── images/
 ```
 
-현재 존재하는 파일을 기준으로 작성한 구조입니다. `js/common.js`는 아직 비어 있으며, 기능을 구현할 때 작성합니다.
+현재 존재하는 파일을 기준으로 작성한 구조입니다. `css/style.css`는 공통 스타일이며, 나머지 CSS 파일은 페이지별 스타일입니다. `js/common.js`는 아직 비어 있으며, 기능을 구현할 때 작성합니다.
 
 ## 로컬 실행 방법
 

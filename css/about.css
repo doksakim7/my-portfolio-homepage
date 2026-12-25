@@ -1,0 +1,44 @@
+/* 자기소개 페이지 전용 */
+
+/* 자기소개 표 */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;      /* 칸 사이 틈 없애기 */
+}
+
+.info-table th,
+.info-table td {
+    padding: 12px 8px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;                /* 여러 줄일 때 위로 맞춤 */
+}
+
+.info-table th {
+    width: 180px;       /* 왼쪽 열 너비 통일 */
+}
+
+/* 제목 행의 오른쪽 칸은 남은 너비 사용 */
+.info-table thead th:last-child {
+    width: auto;
+}
+
+/* 좁은 화면에서는 위아래로 쌓기 */
+@media (max-width: 480px) {
+
+    .info-table th,
+    .info-table td {
+        display: block;
+        width: auto;
+    }
+
+    /* 위아래로 쌓을 때는 제목 행 숨김 */
+    .info-table thead {
+        display: none;
+    }
+
+    .info-table td {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
