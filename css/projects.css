@@ -1,0 +1,37 @@
+/* 프로젝트 페이지 전용 */
+
+/* 상세 설명 펼치기 목록 */
+.detail summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card ol>li {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.card ol .detail {
+    border-top: 0;
+    padding: 0;
+}
+
+/* 이모지 로고: 다른 프로젝트 로고와 크기 맞추기 */
+.project-emoji {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    font-size: 28px;
+}
+
+/* 이모지에는 밑줄을 빼고 제목 글자에만 긋기 */
+.project-link:has(.project-emoji) {
+    text-decoration: none;
+}
+
+.project-link .project-name {
+    text-decoration: underline;
+}
