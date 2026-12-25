@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정지훈 | 프로젝트 소개</title>
+    <!-- 외부 CSS 파일 연결 -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <!-- 상단바: 모든 페이지에 똑같이 넣기 -->
+    <header class="top-bar">
+        <!-- 홈 아이콘 -->
+        <a href="../index.html" id="home">
+            <img src="../images/home.png" alt="홈으로">
+        </a>
+
+        <!-- 페이지 이동 메뉴 -->
+        <nav class="top-menu">
+            <a href="./about.html">자기소개</a>
+            <a href="./projects.html">프로젝트 소개</a>
+            <a href="./photography.html">사진 소개</a>
+            <a href="./contact.html">연락처</a>
+        </nav>
+    </header>
+
+    <!-- 페이지마다 달라지는 본문 -->
+    <main>
+        <section class="intro">
+            <h1>프로젝트 소개</h1>
+        </section>
+
+        <section class="card">
+            <h2>
+                <a href="https://github.com/one-stop-project/one-stop-backend" class="project-link">
+                    <img src="../images/OneStop.png" alt="OneStop 로고">
+                    OneStop - 커머스 백엔드
+                </a>
+            </h2>
+            <p>단일 쇼핑몰(쿠팡형)과 오픈 마켓플레이스를 결합한 커머스 백엔드 팀 프로젝트입니다.</p>
+            <ul>
+                <li>기간 / 인원: 2026.05.11 ~ 06.24 (약 6주), 5명</li>
+                <li>담당: 장바구니, 주문, 결제(Mock), 쿠폰, 알림, 결제 이벤트 Outbox</li>
+                <li>기술: Java 17, Spring Boot 3.5, Spring Data JPA, MySQL, Redis(Redisson), Kafka</li>
+            </ul>
+
+            <h3>주요 구현</h3>
+            <p>제목을 누르면 자세한 내용이 열립니다.</p>
+
+            <ol>
+                <li>
+                    <details class="detail">
+                        <summary>비회원 장바구니 (Redis Hash + ZSet)</summary>
+                        <ul>
+                            <li>Hash에는 수량, ZSet에는 최초 담은 시각을 저장해 수량과 담은 순서를 분리했습니다. 다시 담아도 순서는 유지합니다.</li>
+                            <li>조회, 담기, 수정, 삭제 때마다 Redis TTL과 쿠키 만료 시간을 7일로 함께 갱신합니다.</li>
+                            <li>이메일 로그인 시 회원 장바구니로 병합합니다.
+                                <ul>
+                                    <li>Redisson 분산락으로 같은 비회원 장바구니의 동시 병합을 직렬화했습니다.</li>
+                                    <li>담은 순서대로 병합하되 DB 장바구니를 우선 유지하고, 50종 초과분은 제외합니다.</li>
+                                    <li>수량은 min(합계, 99, 재고)로 보정하고, 판매 중지·품절 상품은 병합하지 않습니다.</li>
+                                    <li>병합에 실패해도 로그인은 성공시키고, Redis 데이터를 남겨 재시도할 수 있게 했습니다.</li>
+                                </ul>
+                            </li>
+                            <li>파싱할 수 없는 Redis 값은 500 오류로 전파하지 않고 해당 항목만 제외합니다.</li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <details class="detail">
+                        <summary>선착순 쿠폰 발급 동시성 제어</summary>
+                        <p>DECR, Lua, Redisson 분산락 3가지 발급 방식을 전략 패턴으로 구현해 설정으로 교체할 수 있게 했습니다.</p>
+                        <ul>
+                            <li><strong>TTL race:</strong> 재고 key 만료 후 DECR이 실행되면 TTL 없는 -1 key가 생기는 문제를 Lua 스크립트로 방어했습니다.</li>
+                            <li><strong>보상 처리:</strong> DB 커밋 실패 시 이미 차감한 Redis 재고를 되돌리는 보상을 추가했습니다.</li>
+                            <li><strong>락 해제 시점:</strong> 트랜잭션이 끝나기 전에 락이 풀리는 문제를, 종료 후 해제하도록 수정했습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <details class="detail">
+                        <summary>주문 / 결제 정합성</summary>
+                        <ul>
+                            <li><strong>재고 차감:</strong> 상품을 비관적 락으로 일괄 조회합니다. ID 오름차순 정렬로 데드락 가능성을 낮추고, fetch join으로 N+1을 방지했습니다.</li>
+                            <li><strong>이중 환불 방지:</strong> 같은 주문의 동시 취소를 비관적 락으로 직렬화해 재고, 포인트, 쿠폰의 중복 복구를 막았습니다.</li>
+                            <li><strong>취소 재고 복구:</strong> dirty checking 방식을 DB 원자 업데이트(stock = stock + qty)로 바꿨습니다.</li>
+                            <li><strong>중복 승인 방지:</strong> 결제 승인 시 주문을 비관적 락으로 조회하고 금액, 소유자, 주문 상태를 검증합니다.</li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <details class="detail">
+                        <summary>Outbox 패턴 + Kafka 결제 완료 이벤트</summary>
+                        <ul>
+                            <li>폴링 퍼블리셔가 1초마다 PENDING 이벤트를 payment.approved 토픽으로 발행합니다.</li>
+                            <li>조건부 UPDATE로 이벤트를 선점(PENDING → PROCESSING)해 중복 발행을 방지합니다.</li>
+                            <li>3회 재시도 후 DEAD로 전이하고, 커밋 이후 Slack으로 알립니다.</li>
+                            <li>이벤트 한 건의 실패가 다른 이벤트에 영향을 주지 않도록 건별 트랜잭션으로 분리했습니다.</li>
+                            <li>Consumer는 eventId로 멱등 처리합니다.</li>
+                            <li><strong>설계 한계:</strong> Outbox 저장 실패가 결제를 롤백시키지 않도록 트랜잭션을 분리해, 결제와 이벤트가 원자적으로 묶이지 않습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+
+                <li>
+                    <details class="detail">
+                        <summary>실시간 알림 (Kafka → Redis Pub/Sub → SSE)</summary>
+                        <ul>
+                            <li>Kafka Consumer가 알림을 DB에 저장하고, 커밋 이후 Redis Pub/Sub으로 전파합니다.</li>
+                            <li>SSE 연결이 있는 서버만 사용자에게 전송합니다.</li>
+                            <li>Pub/Sub은 영속성이 없으므로 알림 정합성은 DB가 보장하고, Pub/Sub은 서버 간 실시간 전파에만 사용합니다.</li>
+                        </ul>
+                    </details>
+                </li>
+            </ol>
+
+            <h3>테스트</h3>
+            <p>담당 도메인의 단위·통합 테스트를 직접 작성했습니다.</p>
+            <ul>
+                <li>단위 테스트(Mockito): 장바구니, 쿠폰 전략 3종, 주문, 결제, Outbox, 알림</li>
+                <li>통합 테스트: 장바구니 → 주문 → 결제 흐름 7개 시나리오</li>
+                <li>통합 테스트: 동일 주문의 동시 결제 승인 시 1건만 성공하는지 검증</li>
+                <li>통합 테스트: Outbox 저장 실패 시 결제가 롤백되지 않는지 검증</li>
+                <li>부하·동시성 테스트(k6)는 팀 차원에서 수행했습니다.</li>
+            </ul>
+
+            <h3>한계와 개선</h3>
+            <ul>
+                <li>결제와 Outbox의 원자성 부재, Outbox 경로의 E2E 검증 부재는 개인 미니프로젝트(Transactional Outbox + Testcontainers)로 해결할 예정입니다.</li>
+                <li>쿠폰 전략 비교는 단일 측정이라 반복 측정이 필요합니다.</li>
+                <li>비회원 장바구니 병합은 이메일 로그인에만 연결되어 있어, 카카오 로그인에도 적용이 필요합니다.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>
+                <a href="https://github.com/Agricultural-E-commerce-Platform/Agricultural-E-commerce-Platform" class="project-link">
+                    <img src="../images/agricultural_team_logo.png" alt="일없슈 팀 로고">
+                    농산물 이커머스 플랫폼
+                </a>
+            </h2>
+            <p>농산물을 온라인으로 구매하는 이커머스 백엔드 팀 프로젝트입니다. 팀장으로서 인증·회원·공통 영역과 인프라를 맡았습니다.</p>
+            <ul>
+                <li>기간 / 인원: 2026.04.08 ~ 04.27, 4명</li>
+                <li>담당: 팀장 / DevOps (Auth, User, Common, Infra)</li>
+                <li>기술: Java 17, Spring Boot 3, Spring Security, JWT, Spring Data JPA, MySQL, Redis, AWS(EC2, RDS), Docker, GitHub Actions</li>
+            </ul>
+
+            <h3>주요 구현</h3>
+            <ol>
+                <li>
+                    <details class="detail">
+                        <summary>인증 / 회원</summary>
+                        <ul>
+                            <li>회원가입, 로그인(JWT), 회원 정보 수정 기능을 구현했습니다.</li>
+                            <li>이메일 중복은 DB unique 제약으로 막고 409 응답을 반환합니다.</li>
+                            <li>공통 응답 형식, 전역 예외 처리, Security 설정을 작성했습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="detail">
+                        <summary>AWS 배포와 CI/CD</summary>
+                        <ul>
+                            <li>AWS EC2에 애플리케이션과 Redis 컨테이너를 배포하고, 데이터베이스는 RDS(MySQL)로 분리했습니다.</li>
+                            <li>Docker 멀티 스테이지 빌드를 구성하고, 컨테이너를 일반 사용자로 실행합니다.</li>
+                            <li>GitHub Actions로 빌드, Docker Hub 푸시, AWS EC2 SSH 배포를 자동화했습니다.</li>
+                            <li>배포 후 헬스체크를 HTTP 상태 코드 확인과 최대 20회 재시도 방식으로 개선했습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="detail">
+                        <summary>테스트</summary>
+                        <ul>
+                            <li>Auth, User 통합 테스트와 전역 예외 처리 테스트를 작성했습니다.</li>
+                            <li>교차 테스트 방식으로 쿠폰 도메인의 단위 테스트를 작성했습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+            </ol>
+
+            <h3>한계와 개선</h3>
+            <ul>
+                <li>배포 시 컨테이너를 내렸다가 다시 올려 잠시 서비스가 중단됩니다. 무중단 배포로 개선이 필요합니다.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>
+                <a href="https://github.com/doksakim7/Personal-Coffee-Project" class="project-link">
+                    <span class="project-emoji" aria-hidden="true">☕</span>
+                    <span class="project-name">커피 주문 시스템</span>
+                </a>
+            </h2>
+            <p>동시 요청에서의 데이터 일관성을 목표로 혼자 설계하고 구현한 커피 주문 백엔드입니다.</p>
+            <ul>
+                <li>기간 / 인원: 2026.05.04 ~ 05.11, 개인</li>
+                <li>담당: 설계와 구현 전체</li>
+                <li>기술: Java 17, Spring Boot 3.5, Spring Data JPA, MySQL, Redis(Redisson), Kafka, QueryDSL, Docker Compose, k6</li>
+            </ul>
+
+            <h3>주요 구현</h3>
+            <ol>
+                <li>
+                    <details class="detail">
+                        <summary>결제 동시성 제어</summary>
+                        <ul>
+                            <li>사용자별 Redisson 분산락으로 같은 사용자의 결제 요청을 직렬화했습니다.</li>
+                            <li>락이 트랜잭션 바깥을 감싸서, 커밋 후에 락이 해제됩니다.</li>
+                            <li>k6로 동일 주문에 동시 결제를 요청하는 테스트 스크립트를 작성했습니다.</li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="detail">
+                        <summary>Kafka 주문 완료 이벤트</summary>
+                        <ul>
+                            <li>트랜잭션 커밋 이후(AFTER_COMMIT)에 이벤트를 발행합니다.</li>
+                        </ul>
+                    </details>
+                </li>
+                <li>
+                    <details class="detail">
+                        <summary>인기 메뉴 집계</summary>
+                        <ul>
+                            <li>날짜별 Redis ZSet으로 최근 7일 상위 3개 메뉴를 집계합니다.</li>
+                        </ul>
+                    </details>
+                </li>
+            </ol>
+
+            <h3>한계와 개선</h3>
+            <ul>
+                <li>분산락이 결제에만 적용되어 있어 충전, 환전, 취소와의 동시 실행에 대한 보호가 필요합니다.</li>
+                <li>인기 메뉴 반영이 트랜잭션 안에 있어, DB가 롤백되어도 Redis 점수가 남을 수 있습니다.</li>
+                <li>자동화 테스트를 보강할 예정입니다.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- 하단 연락처 -->
+    <footer class="contact">
+        <p>
+            e-mail:
+            <a href="mailto:jhsky3118@gmail.com">jhsky3118@gmail.com</a>
+        </p>
+        <p>
+            GitHub:
+            <a href="https://github.com/doksakim7">https://github.com/doksakim7</a>
+        </p>
+    </footer>
+</body>
+
+</html>
