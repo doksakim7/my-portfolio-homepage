@@ -1,0 +1,153 @@
+/* 색상을 한곳에서 관리 */
+:root {
+    color-scheme: dark;     /* 스크롤바, 입력창 등도 어둡게 */
+    --bg: #121212;        /* 페이지 배경 */
+    --bar-bg: #1e1e1e;    /* 상단바 배경 */
+    --text: #eaeaea;      /* 글자색 (흰색 계열) */
+    --line: #333;         /* 구분선 */
+}
+
+/* 페이지 기본 여백과 색 */
+body {
+    margin: 0;
+    padding-top: 72px;  /* 상단바 높이만큼 비우기 */
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* 상단바 전체를 화면 위에 고정 */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;                           /* 가로로 꽉 채우기 */
+    height: 72px;
+    padding: 0 16px;
+    box-sizing: border-box;             /* padding을 크기 안에 포함 */
+    display: flex;                      /* 가로 배치 */
+    align-items: center;                /* 세로 가운데 정렬 */
+    justify-content: space-between;     /* 아이콘은 왼쪽, 메뉴는 오른쪽 */
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--line);
+    z-index: 100;
+}
+
+/* 홈 아이콘 크기와 색 */
+#home img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    filter: invert(1);      /* 검정 아이콘을 흰색 계열로 반전 */
+}
+
+/* 메뉴 배치 */
+.top-menu {
+    display: flex;
+    gap: 24px;      /* 메뉴 사이 간격 */
+}
+
+.top-menu a {
+    color: var(--text);
+    text-decoration: none;  /* 밑줄 제거 */
+    white-space: nowrap;    /* 글자 줄바꿈 방지 */
+}
+
+/* 마우스를 올리거나 키보드로 선택했을 때 */
+.top-menu a:hover,
+.top-menu a:focus-visible {
+    text-decoration: underline;
+}
+
+/* 좁은 화면(모바일) */
+@media (max-width: 480px) {
+    .top-bar {
+        padding: 0 12px;
+    }
+
+    .top-menu {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    #home img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* 본문을 가운데로 모으기 */
+main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+}
+
+/* 첫 화면 소개 */
+.intro {
+    padding: 64px 0;
+    text-align: center;
+}
+
+/* 구역별 카드 */
+.card {
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--bar-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+/* 제목 링크: 로고와 글자를 세로 중앙 정렬 */
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.project-link img {
+    width: 40px;
+    height: 40px;
+}
+
+/* 대표 사진: 액자형 카드 */
+.featured-photo {
+    max-width: 720px;
+    margin: 0 auto 16px;                              /* 가운데 정렬 */
+    padding: 12px 12px 0;                             /* 테두리 두께 */
+    background: #ece9e2;                            /* 살짝 따뜻한 흰색 */
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);      /* 떠 있는 느낌 */
+}
+
+.featured-photo img {
+    display: block;
+    width: 100%;
+    height: auto;           /* 비율 유지 */
+}
+
+.featured-photo figcaption {
+    padding: 12px 0;
+    color: #222;        /* 밝은 액자 위에는 어두운 글자 */
+    text-align: center;
+}
+
+/* 하단 연락처: 한 줄, 오른쪽 정렬 */
+.contact {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+    display: grid;              /* 위아래로 쌓기 */
+    justify-content: end;       /* 덩어리 전체를 오른쪽으로 */
+    justify-items: start;       /* 각 줄은 왼쪽 맞춤 (e와 g 정렬) */
+    gap: 8px;                   /* 이메일과 GitHub 사이 간격 */
+}
+
+.contact p {
+    margin: 0;                  /* p의 기본 위아래 여백 제거 */
+}
+
+/* 본문과 하단 링크 색 */
+main a,
+.contact a {
+    color: #8ab4f8;
+}
