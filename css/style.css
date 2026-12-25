@@ -1,3 +1,5 @@
+/* index.html */
+
 /* 공통 CSS 변수: :root에 선언하고 var(--이름)으로 사용 */
 :root {
     /* 스크롤바·기본 입력창 등 브라우저 UI에 어두운 색상 체계 적용 */
@@ -155,3 +157,47 @@ main a,
 .contact a {
     color: #8ab4f8;
 }
+
+
+/* about.html */
+
+/* 자기소개 표 */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;      /* 칸 사이 틈 없애기 */
+}
+
+.info-table th,
+.info-table td {
+    padding: 12px 8px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;                /* 여러 줄일 때 위로 맞춤 */
+}
+
+.info-table th {
+    width: 180px;       /* 왼쪽 열 너비 통일 */
+}
+
+/* 좁은 화면에서는 위아래로 쌓기 */
+@media (max-width: 480px) {
+
+    .info-table th,
+    .info-table td {
+        display: block;
+        width: auto;
+    }
+
+    .info-table td {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+/* projects.html */
+
+
+/* photography.html */
+
+
+/* contact.html */
