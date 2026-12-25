@@ -33,7 +33,7 @@ HTML, CSS, JavaScript를 활용하는 프론트엔드 수업 과제로 시작하
 | 페이지      | 파일                     | 구성                                                   |
 | ----------- | ------------------------ | ------------------------------------------------------ |
 | Home        | `index.html`             | 자기소개 요약, 최근 근황, 대표 프로젝트와 사진         |
-| About       | `pages/about.html`       | 교육 및 활동, 학력 및 수상, 자격 및 어학, 기술 스택    |
+| About       | `pages/about.html`       | 교육 및 활동, 학력 및 수상 내역, 자격 및 어학, 기술 스택    |
 | Projects    | `pages/projects.html`    | 프로젝트 3개의 담당 역할, 주요 구현, 한계와 개선       |
 | Photography | `pages/photography.html` | 사진 동아리 전시 작품과 포스터, 그 밖의 사진 갤러리    |
 | Contact     | `pages/contact.html`     | 이메일·GitHub 안내와 문의 작성 폼(입력 체험)           |
@@ -99,7 +99,7 @@ my-portfolio-homepage/
 | `images/OneStop_logo.png`                   | 대표 프로젝트 로고        | [OneStop 팀 프로젝트](https://github.com/one-stop-project/one-stop-backend)의 다른 팀원 제작                        | 이전 팀 로고(사용 가능), 투명 배경을 흰색으로 수정 |
 | `images/agricultural_team_logo.png`    | 농산물 프로젝트 로고      | [농산물 이커머스 팀 프로젝트](https://github.com/Agricultural-E-commerce-Platform/Agricultural-E-commerce-Platform) | 이전 팀 로고(사용 가능), 투명 배경을 흰색으로 수정 |
 | `images/my_photograph_1.jpg` ~ `10.jpeg` | 대표 사진과 사진 갤러리용 | 직접 촬영                                                                                                           | 웹용으로 크기 축소                                 |
-| `images/my_photograph_0.jpg` | 전시 활동 소개용 | 봄내 사진예술연구회 온라인 사진전 포스터 | 웹용으로 크기 축소 |
+| `images/my_photograph_0.jpg` | 전시 활동 소개용 | 직접 촬영·제작 (봄내 사진예술연구회 온라인 사진전 포스터) | 웹용으로 크기 축소 |
 
 위 이미지에는 이 프로젝트의 MIT 라이선스가 적용되지 않습니다.
 

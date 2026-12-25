@@ -201,6 +201,11 @@ main a,
     width: 180px;       /* 왼쪽 열 너비 통일 */
 }
 
+/* 제목 행의 오른쪽 칸은 남은 너비 사용 */
+.info-table thead th:last-child {
+    width: auto;
+}
+
 /* 좁은 화면에서는 위아래로 쌓기 */
 @media (max-width: 480px) {
 
@@ -208,6 +213,11 @@ main a,
     .info-table td {
         display: block;
         width: auto;
+    }
+
+    /* 위아래로 쌓을 때는 제목 행 숨김 */
+    .info-table thead {
+        display: none;
     }
 
     .info-table td {
@@ -376,6 +386,7 @@ main a,
     background: var(--bg);
     color: var(--text);
     font: inherit;
+    transition: border-color 0.15s ease;    /* 테두리 색을 부드럽게 전환 */
 }
 
 .contact-form textarea {
@@ -441,8 +452,17 @@ main a,
     cursor: pointer;
 }
 
+.form-buttons button[type="reset"] {
+    transition: border-color 0.15s ease;    /* 테두리 색을 부드럽게 전환 */
+}
+
 .form-buttons button[type="reset"]:hover {
     border-color: #8ab4f8;
+}
+
+/* 초기화 버튼을 누르는 동안 배경색 변경 */
+.form-buttons button[type="reset"]:enabled:active {
+    background: #333;
 }
 
 .form-buttons button:disabled {
