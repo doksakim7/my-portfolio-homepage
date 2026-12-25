@@ -93,9 +93,10 @@ my-portfolio-homepage/
 | 파일                                   | 용도                      | 제작·출처                                                                                                           | 비고                                               |
 | -------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | `images/home.png`                      | 홈 내비게이션 아이콘      | 2026-12-25, OpenAI 이미지 생성 도구 (AI 생성 이미지)                                                                | -                                                  |
-| `images/OneStop.png`                   | 대표 프로젝트 로고        | [OneStop 팀 프로젝트](https://github.com/one-stop-project/one-stop-backend)의 다른 팀원 제작                        | 이전 팀 로고(사용 가능), 투명 배경을 흰색으로 수정 |
+| `images/OneStop_logo.png`                   | 대표 프로젝트 로고        | [OneStop 팀 프로젝트](https://github.com/one-stop-project/one-stop-backend)의 다른 팀원 제작                        | 이전 팀 로고(사용 가능), 투명 배경을 흰색으로 수정 |
 | `images/agricultural_team_logo.png`    | 농산물 프로젝트 로고      | [농산물 이커머스 팀 프로젝트](https://github.com/Agricultural-E-commerce-Platform/Agricultural-E-commerce-Platform) | 이전 팀 로고(사용 가능), 투명 배경을 흰색으로 수정 |
-| `images/my_photograph_1.jpg` ~ `6.jpg` | 대표 사진과 사진 갤러리용 | 직접 촬영                                                                                                           | 웹용으로 크기 축소                                 |
+| `images/my_photograph_1.jpg` ~ `10.jpeg` | 대표 사진과 사진 갤러리용 | 직접 촬영                                                                                                           | 웹용으로 크기 축소                                 |
+| `images/my_photograph_0.jpg` | 전시 활동 소개용 | 봄내 사진예술연구회 온라인 사진전 포스터 | 웹용으로 크기 축소 |
 
 위 이미지에는 이 프로젝트의 MIT 라이선스가 적용되지 않습니다.
 
