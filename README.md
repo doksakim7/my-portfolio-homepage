@@ -8,7 +8,6 @@ HTML, CSS, JavaScript를 활용하는 프론트엔드 수업 과제로 시작하
 
 프로젝트의 초기 폴더 구조와 문서 구성을 준비한 단계입니다. HTML, CSS, JavaScript 파일은 아직 빈 파일이며, 아래의 화면과 기능은 구현 계획입니다.
 
-- GitHub 원격 저장소: 연결 예정
 - Vercel 배포: 예정
 
 ## 제작 목적
@@ -30,13 +29,13 @@ HTML, CSS, JavaScript를 활용하는 프론트엔드 수업 과제로 시작하
 
 ## 페이지 구성
 
-| 페이지 | 파일 | 구현할 내용 |
-| --- | --- | --- |
-| Home | `index.html` | 자기소개 요약, 대표 프로젝트와 사진 |
-| About | `about.html` | 개발 관점, 관심 기술, 학습 이력과 일본 취업 목표 |
-| Projects | `projects.html` | 프로젝트별 제작 목적, 주요 기능, 구현 과정과 관련 링크 |
-| Photography | `photography.html` | 직접 촬영한 사진과 촬영 정보 |
-| Contact | `contact.html` | 연락처와 문의 작성 체험 |
+| 페이지      | 파일               | 구현할 내용                                            |
+| ----------- | ------------------ | ------------------------------------------------------ |
+| Home        | `index.html`       | 자기소개 요약, 대표 프로젝트와 사진                    |
+| About       | `about.html`       | 개발 관점, 관심 기술, 학습 이력과 일본 취업 목표       |
+| Projects    | `projects.html`    | 프로젝트별 제작 목적, 주요 기능, 구현 과정과 관련 링크 |
+| Photography | `photography.html` | 직접 촬영한 사진과 촬영 정보                           |
+| Contact     | `contact.html`     | 연락처와 문의 작성 체험                                |
 
 메인 페이지와 서브 페이지 4개를 각각 별도의 HTML 문서로 구성합니다.
 
@@ -91,22 +90,9 @@ my-portfolio-homepage/
 
 ### 홈 아이콘
 
-| 파일 | 용도 | 제작 방식 |
-| --- | --- | --- |
-| `images/home.png` | 홈으로 돌아가는 내비게이션 아이콘 | 2026-12-25, OpenAI 내장 이미지 생성 도구로 생성한 투명 배경 PNG |
-
-기존의 출처 미확인 다운로드 이미지를 대신하여 생성한 아이콘입니다. 기존 이미지를 참조 이미지로 사용하지 않았습니다. 외부 아이콘 사이트에서 내려받은 파일이 아니므로 해당 사이트의 저작자 표기 문구는 적용되지 않습니다.
-
-생성 요청은 Jeong Jihun이 하였으며, 아래 프롬프트로 AI가 이미지를 생성했습니다. 사람이 직접 그린 아이콘으로 표시하지 않습니다. 생성물 이용에는 [OpenAI 이용약관](https://openai.com/policies/terms-of-use/)과 적용 가능한 법률이 적용됩니다.
-
-<details>
-<summary>이미지 생성 프롬프트</summary>
-
-```text
-Create a single minimalist house-shaped Home navigation icon for a developer portfolio website: a centered front-facing house silhouette in solid charcoal black, simple pitched roof, one transparent doorway cutout, gently rounded corners, flat 2D geometry, clean bold edges legible at 24–50 pixels, square composition with even 15% padding, genuinely transparent background, no text, no brand marks, no border, no shadows, no gradients. Deliver only one icon, not a mockup or sheet.
-```
-
-</details>
+| 파일              | 용도                              | 제작 방식                                                   |
+| ----------------- | --------------------------------- | ----------------------------------------------------------- |
+| `images/home.png` | 홈으로 돌아가는 내비게이션 아이콘 | 2026-12-25, OpenAI 이미지 생성 도구로 생성 (AI 생성 이미지) |
 
 ### 외부 자료
 
