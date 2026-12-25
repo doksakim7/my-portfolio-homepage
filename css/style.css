@@ -1,3 +1,5 @@
+/* index.html */
+
 /* 공통 CSS 변수: :root에 선언하고 var(--이름)으로 사용 */
 :root {
     /* 스크롤바·기본 입력창 등 브라우저 UI에 어두운 색상 체계 적용 */
@@ -14,6 +16,7 @@ body {
     padding-top: 72px;  /* 상단바 높이만큼 비우기 */
     background: var(--bg);
     color: var(--text);
+    word-break: keep-all;
 }
 
 /* 상단바 전체를 화면 위에 고정 */
@@ -113,14 +116,19 @@ main {
     height: 40px;
 }
 
+/* 사진 공통 액자: 밝은 배경과 그림자로 홈과 같은 느낌 */
+.featured-photo,
+.photo-frame {
+    background: #ece9e2;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
 /* 대표 사진: 액자형 카드 */
 .featured-photo {
     max-width: 720px;
     margin: 0 auto 16px;                              /* 가운데 정렬 */
     padding: 12px 12px 0;                             /* 액자처럼 보이는 안쪽 여백 */
-    background: #ece9e2;                            /* 살짝 따뜻한 흰색 */
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);      /* 떠 있는 느낌 */
 }
 
 .featured-photo img {
@@ -155,3 +163,142 @@ main a,
 .contact a {
     color: #8ab4f8;
 }
+
+
+/* about.html */
+
+/* 자기소개 표 */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;      /* 칸 사이 틈 없애기 */
+}
+
+.info-table th,
+.info-table td {
+    padding: 12px 8px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;                /* 여러 줄일 때 위로 맞춤 */
+}
+
+.info-table th {
+    width: 180px;       /* 왼쪽 열 너비 통일 */
+}
+
+/* 좁은 화면에서는 위아래로 쌓기 */
+@media (max-width: 480px) {
+
+    .info-table th,
+    .info-table td {
+        display: block;
+        width: auto;
+    }
+
+    .info-table td {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+/* projects.html */
+
+.detail summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.card ol>li {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.card ol .detail {
+    border-top: 0;
+    padding: 0;
+}
+
+/* 이모지 로고: 다른 프로젝트 로고와 크기 맞추기 */
+.project-emoji {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: #fff;
+    font-size: 28px;
+}
+
+/* 이모지에는 밑줄을 빼고 제목 글자에만 긋기 */
+.project-link:has(.project-emoji) {
+    text-decoration: none;
+}
+
+.project-link .project-name {
+    text-decoration: underline;
+}
+
+/* photography.html */
+
+/* 패딩을 흰 테두리처럼 사용하며, 사진 비율은 그대로 유지 */
+.photo-frame {
+    display: block;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 12px;
+}
+
+.photo-frame figcaption {
+    padding-top: 12px;
+    color: #222;
+    text-align: center;
+}
+
+/* 전시 작품: 왼쪽 사진, 오른쪽 설명 */
+.work {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+}
+
+.work img,
+.gallery img {
+    display: block;
+    width: 100%;
+    height: auto;           /* 비율 유지 */
+}
+
+.work-when {
+    margin: 0;
+    opacity: 0.7;
+}
+
+/* 갤러리: 세로로 흐르는 2열 */
+.gallery {
+    columns: 2;
+    column-gap: 16px;
+}
+
+.gallery figure {
+    margin: 0 0 16px;
+    break-inside: avoid;    /* 사진과 설명이 다른 열로 나뉘지 않게 */
+}
+
+.gallery figcaption:empty {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .work {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        columns: 1;
+    }
+}
+
+
+/* contact.html */
