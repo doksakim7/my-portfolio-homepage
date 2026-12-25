@@ -32,10 +32,10 @@ HTML, CSS, JavaScript를 활용하는 프론트엔드 수업 과제로 시작하
 | 페이지      | 파일               | 구현할 내용                                            |
 | ----------- | ------------------ | ------------------------------------------------------ |
 | Home        | `index.html`       | 자기소개 요약, 대표 프로젝트와 사진                    |
-| About       | `about.html`       | 개발 관점, 관심 기술, 학습 이력과 일본 취업 목표       |
-| Projects    | `projects.html`    | 프로젝트별 제작 목적, 주요 기능, 구현 과정과 관련 링크 |
-| Photography | `photography.html` | 직접 촬영한 사진과 촬영 정보                           |
-| Contact     | `contact.html`     | 연락처와 문의 작성 체험                                |
+| About       | `pages/about.html` | 개발 관점, 관심 기술, 학습 이력과 일본 취업 목표       |
+| Projects    | `pages/projects.html` | 프로젝트별 제작 목적, 주요 기능, 구현 과정과 관련 링크 |
+| Photography | `pages/photography.html` | 직접 촬영한 사진과 촬영 정보                           |
+| Contact     | `pages/contact.html` | 연락처와 문의 작성 체험                                |
 
 메인 페이지와 서브 페이지 4개를 각각 별도의 HTML 문서로 구성합니다.
 
@@ -60,10 +60,11 @@ my-portfolio-homepage/
 ├── LICENSE
 ├── README.md
 ├── index.html
-├── about.html
-├── projects.html
-├── photography.html
-├── contact.html
+├── pages/
+│   ├── about.html
+│   ├── projects.html
+│   ├── photography.html
+│   └── contact.html
 ├── css/
 │   └── style.css
 ├── js/
