@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 Jeong Jihun
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope of this license
+
+The MIT License above applies to the HTML, CSS, JavaScript source code and
+project documentation authored by Jeong Jihun in this repository.
+
+Original photographs taken by Jeong Jihun, including edited versions of those
+photographs, are excluded from the definition of the Software and from this
+MIT License. All rights in those photographs are reserved, subject to applicable
+law. No permission to reuse those photographs is granted by this license.
+
+Third-party assets, including downloaded icons, images, and fonts, are
+also excluded from the definition of the Software and from this MIT License.
+They remain subject to their respective copyright holders' terms. No additional
+rights to those assets are granted by this repository.
+
+AI-generated image assets, including images/home.png, are not included in the
+source-code MIT License above. Their generation history is documented in README.md.
+
+See README.md for asset attribution and license information.

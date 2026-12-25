@@ -1,0 +1,36 @@
+# macOS 자동 생성 파일과 시스템 메타데이터
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+.TemporaryItems/
+.fseventsd/
+__MACOSX/
+.DocumentRevisions-V100/
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows 썸네일 캐시, 폴더 설정, 휴지통 및 오류 덤프
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.stackdump
+
+# 편집기 임시 파일과 로컬 변경 이력
+*.swp
+*.swo
+*~
+.history/
+
+# 로컬 환경 설정 파일 (공유용 예시 파일은 Git에 포함)
+.env
+.env.*
+!.env.example
+
+# Vercel 로컬 프로젝트 설정
+.vercel/
