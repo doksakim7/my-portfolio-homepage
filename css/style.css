@@ -53,6 +53,13 @@ body {
     transform: translateX(-50%);
     white-space: nowrap;
     font-weight: bold;
+    color: var(--text);
+    text-decoration: none;  /* 링크 기본 밑줄 제거 */
+}
+
+.top-title:hover,
+.top-title:focus-visible {
+    text-decoration: underline;
 }
 
 /* 좁은 화면에서는 메뉴와 겹치므로 숨김 */
