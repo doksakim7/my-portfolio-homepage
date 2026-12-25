@@ -46,6 +46,22 @@ body {
     filter: invert(1);      /* 색 완전 반전, 투명 배경 유지 */
 }
 
+/* 상단바 정중앙 문구 */
+.top-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+/* 좁은 화면에서는 메뉴와 겹치므로 숨김 */
+@media (max-width: 900px) {
+    .top-title {
+        display: none;
+    }
+}
+
 /* 메뉴 링크를 가로 배치하고 gap으로 항목 사이 간격 지정 */
 .top-menu {
     display: flex;
@@ -185,6 +201,11 @@ main a,
     width: 180px;       /* 왼쪽 열 너비 통일 */
 }
 
+/* 제목 행의 오른쪽 칸은 남은 너비 사용 */
+.info-table thead th:last-child {
+    width: auto;
+}
+
 /* 좁은 화면에서는 위아래로 쌓기 */
 @media (max-width: 480px) {
 
@@ -192,6 +213,11 @@ main a,
     .info-table td {
         display: block;
         width: auto;
+    }
+
+    /* 위아래로 쌓을 때는 제목 행 숨김 */
+    .info-table thead {
+        display: none;
     }
 
     .info-table td {
@@ -302,3 +328,150 @@ main a,
 
 
 /* contact.html */
+
+.contact-methods {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 2;
+    overflow-wrap: anywhere;    /* 좁은 화면에서 긴 주소 줄바꿈 */
+}
+
+/* 자식 선택자: 안내 상자의 바로 아래 문단 */
+.form-notice > p {
+    margin: 4px 0;
+}
+
+.form-notice {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border: 1px dashed #777;
+    border-radius: 8px;
+}
+
+.contact-form fieldset {
+    min-width: 0;               /* fieldset이 화면 밖으로 넓어지지 않게 */
+    margin: 0 0 24px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.contact-form fieldset fieldset {
+    margin: 16px 0 0;
+}
+
+.contact-form legend {
+    padding: 0 8px;
+    font-weight: bold;
+}
+
+.contact-form label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+/* 속성 선택자: 글자를 입력하는 칸 */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form input[type="file"],
+.contact-form select,
+.contact-form textarea {
+    display: block;
+    box-sizing: border-box;     /* 패딩과 테두리를 너비에 포함 */
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #666;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.15s ease;    /* 테두리 색을 부드럽게 전환 */
+}
+
+.contact-form textarea {
+    resize: vertical;           /* 세로로만 크기 조절 */
+}
+
+.contact-form input:hover,
+.contact-form select:hover,
+.contact-form textarea:hover {
+    border-color: #aaa;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus,
+.contact-form button:focus {
+    outline: 2px solid #8ab4f8;
+    outline-offset: 2px;
+}
+
+/* radio, checkbox: 가로로 나열하고 넘치면 다음 줄 */
+.contact-form .choices label {
+    display: inline-block;
+    margin: 8px 16px 0 0;
+    cursor: pointer;
+}
+
+/* 인접 형제 선택자: 선택한 항목의 글자 강조 */
+.contact-form input:checked + span {
+    color: #8ab4f8;
+    font-weight: bold;
+}
+
+.contact-form input[type="file"] + small {
+    display: block;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+.required {
+    color: #f28b82;
+    font-size: 13px;
+}
+
+.optional {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.form-buttons button {
+    padding: 10px 20px;
+    border: 1px solid #666;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.form-buttons button[type="reset"] {
+    transition: border-color 0.15s ease;    /* 테두리 색을 부드럽게 전환 */
+}
+
+.form-buttons button[type="reset"]:hover {
+    border-color: #8ab4f8;
+}
+
+/* 초기화 버튼을 누르는 동안 배경색 변경 */
+.form-buttons button[type="reset"]:enabled:active {
+    background: #333;
+}
+
+.form-buttons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .form-buttons {
+        flex-direction: column;
+    }
+}
