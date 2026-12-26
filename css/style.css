@@ -167,3 +167,101 @@ main a,
 .contact a {
     color: #8ab4f8;
 }
+
+/* ===== 페이지 전환: 책장 넘기기 (js/common.js가 클래스를 붙일 때만 동작) ===== */
+/* 정방향(뒤 순서 페이지로): 왼쪽 가장자리를 책등처럼 고정, 세로 기준점은 JS가 지정 */
+.page-leave-forward,
+.page-enter-forward main {
+    /* 등장 때는 JS 값이 없으므로 화면 가운데(상단바 72px 제외)를 기준으로 */
+    transform-origin: left var(--page-origin-y, calc(50vh - 72px));
+}
+
+/* 역방향(앞 순서 페이지로): 책등을 오른쪽에 두어 좌우 반전 */
+.page-leave-backward,
+.page-enter-backward main {
+    transform-origin: right var(--page-origin-y, calc(50vh - 72px));
+}
+
+/* 퇴장: 책장이 앞으로 들리며 넘어가기 */
+.page-leave-forward {
+    animation: page-leave-forward 0.35s ease-in forwards;
+}
+
+.page-leave-backward {
+    animation: page-leave-backward 0.35s ease-in forwards;
+}
+
+/* 등장: 뒤에 있던 책장이 펼쳐지기 */
+.page-enter-forward main {
+    animation: page-enter-forward 0.35s ease-out;
+}
+
+.page-enter-backward main {
+    animation: page-enter-backward 0.35s ease-out;
+}
+
+/* 회전 중에만 가로 넘침 잘라내기
+   (html에도 지정해야 body의 clip이 화면 전체 설정으로 넘어가지 않음) */
+.page-turning {
+    overflow-x: hidden;
+    overflow-anchor: none;  /* 회전한 위치가 방문 기록의 스크롤 기준이 되지 않게 */
+}
+
+.page-turning body {
+    overflow-x: clip;
+}
+
+@keyframes page-leave-forward {
+    from {
+        transform: perspective(2400px) rotateY(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: perspective(2400px) rotateY(-75deg);
+        opacity: 0;
+    }
+}
+
+@keyframes page-enter-forward {
+    from {
+        transform: perspective(2400px) rotateY(60deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(2400px) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+/* 역방향은 회전 각도의 부호만 반대 */
+@keyframes page-leave-backward {
+    from {
+        transform: perspective(2400px) rotateY(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: perspective(2400px) rotateY(75deg);
+        opacity: 0;
+    }
+}
+
+@keyframes page-enter-backward {
+    from {
+        transform: perspective(2400px) rotateY(-60deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(2400px) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+/* 움직임 줄이기 설정에서는 회전 생략 */
+@media (prefers-reduced-motion: reduce) {
+    .page-leave-forward,
+    .page-leave-backward,
+    .page-enter-forward main,
+    .page-enter-backward main {
+        animation: none;
+    }
+}
