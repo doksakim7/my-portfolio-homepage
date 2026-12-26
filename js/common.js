@@ -23,8 +23,8 @@
     // idle일 때만 클릭을 접수
     // 출발 페이지: leaving(넘기는 중) → loading(이동 중), 도착 페이지: entering(펼치는 중) → idle
     let phase = 'idle';
-    let main;           // 실행 시점에는 아직 없으므로 init()에서 찾기
-    let stopWaiting = () => {};
+    let main = null;    // 실행 시점에는 아직 없으므로 getMain()으로 찾기
+    let waiting = null; // 끝나기를 기다리는 애니메이션
     let recoverTimer;
 
     // 폴더 주소(/)는 index.html과 같은 문서로 취급
@@ -61,28 +61,51 @@
         }
     }
 
-    // 본문 자체의 해당 애니메이션이 끝나거나 대체 시간이 지나면 한 번만 실행
-    function waitForAnimation(name, done) {
-        function finish() {
-            cancel();
-            done();
+    function getMain() {
+        main = main || document.querySelector('main');
+        return main;
+    }
+
+    // 종료 이벤트와 대체 타이머 중 먼저 온 쪽이 한 번만 실행
+    function finishWaiting() {
+        if (!waiting) {
+            return;
         }
 
-        function handleEnd(event) {
-            if (event.target === main && event.animationName === name) {
-                finish();
-            }
+        const { done, timer } = waiting;
+        clearTimeout(timer);
+        waiting = null;
+        done();
+    }
+
+    function startFallback() {
+        if (waiting && !waiting.timer) {
+            waiting.timer = setTimeout(finishWaiting, FALLBACK_MS);
+        }
+    }
+
+    function isWaitedEvent(event) {
+        return waiting && event.target === getMain() && event.animationName === waiting.name;
+    }
+
+    // 본문이 지금 그 애니메이션을 실행 중이거나 시작을 앞두고 있는지
+    function isAnimating(name) {
+        return getMain().getAnimations().some(
+            (animation) => animation.animationName === name && animation.playState !== 'finished',
+        );
+    }
+
+    // 등장 효과가 이미 끝났거나 걸리지 않았으면 바로 잠금 해제, 실행 중이면 안전장치 시작
+    function checkEntering() {
+        if (phase !== 'entering' || !getMain()) {
+            return;
         }
 
-        function cancel() {
-            clearTimeout(timer);
-            main.removeEventListener('animationend', handleEnd);
+        if (isAnimating(waiting.name)) {
+            startFallback();
+        } else {
+            finishWaiting();
         }
-
-        const timer = setTimeout(finish, FALLBACK_MS);
-        main.addEventListener('animationend', handleEnd);
-
-        return cancel;
     }
 
     // 긴 페이지에서도 지금 보이는 화면의 가운데를 기준으로 회전
@@ -95,12 +118,17 @@
     }
 
     function resetTurn() {
-        stopWaiting();
+        if (waiting) {
+            clearTimeout(waiting.timer);
+            waiting = null;
+        }
         clearTimeout(recoverTimer);
         phase = 'idle';
         root.classList.remove('page-turning', 'page-enter-forward', 'page-enter-backward');
-        main.classList.remove('page-leave-forward', 'page-leave-backward');
-        main.style.removeProperty('--page-origin-y');
+        if (getMain()) {
+            main.classList.remove('page-leave-forward', 'page-leave-backward');
+            main.style.removeProperty('--page-origin-y');
+        }
     }
 
     // 전환 효과를 적용할 링크면 이동할 주소를, 아니면 null을 반환
@@ -139,7 +167,7 @@
         const animation = `page-leave-${direction}`;
         startTurn(animation);
 
-        stopWaiting = waitForAnimation(animation, () => {
+        const done = () => {
             phase = 'loading';
             saveTurn(getPath(url) + url.search, direction);
             recoverTimer = setTimeout(() => {
@@ -147,7 +175,10 @@
                 resetTurn();
             }, RECOVER_MS);
             window.location.assign(url.href);
-        });
+        };
+
+        waiting = { name: animation, done };
+        startFallback();
     }
 
     function handleClick(event) {
@@ -164,14 +195,17 @@
             return;
         }
 
+        // 초기화가 늦어 등장 종료를 아직 처리하지 못했다면 여기서 확인
+        checkEntering();
+
         // 전환 중의 추가 클릭은 저장하지 않고 무시
         if (phase !== 'idle') {
             event.preventDefault();
             return;
         }
 
-        // 평소의 현재 페이지 링크는 기본 동작 유지
-        if (samePage) {
+        // 현재 페이지 링크, 본문이 아직 없는 경우는 기본 동작 유지
+        if (samePage || !getMain()) {
             return;
         }
 
@@ -199,31 +233,33 @@
 
     if (arrival) {
         phase = 'entering';
+        waiting = { name: `page-enter-${arrival}`, done: resetTurn };
         root.classList.add('page-turning', `page-enter-${arrival}`);
     }
 
-    // 2) 본문이 만들어진 뒤: 종료 처리와 클릭 이벤트 연결
-    function init() {
-        main = document.querySelector('main');
-
-        if (!main) {
-            return;
+    // 2) 이벤트도 바로 연결: 다른 스크립트가 늦어도 종료를 놓치지 않고 클릭 규칙이 적용됨
+    document.addEventListener('animationstart', (event) => {
+        if (isWaitedEvent(event)) {
+            startFallback();
         }
+    });
 
-        if (arrival) {
-            stopWaiting = waitForAnimation(`page-enter-${arrival}`, resetTurn);
+    document.addEventListener('animationend', (event) => {
+        if (isWaitedEvent(event)) {
+            finishWaiting();
         }
+    });
 
-        document.addEventListener('click', handleClick);
+    document.addEventListener('click', handleClick);
 
-        // 뒤로·앞으로 가기로 저장된 화면이 복원되면 전환 상태 지우기
-        window.addEventListener('pageshow', (event) => {
-            if (event.persisted) {
-                takeTurn();
-                resetTurn();
-            }
-        });
-    }
+    // 뒤로·앞으로 가기로 저장된 화면이 복원되면 전환 상태 지우기
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            takeTurn();
+            resetTurn();
+        }
+    });
 
-    document.addEventListener('DOMContentLoaded', init);
+    // 3) 애니메이션이 시작·종료 이벤트 없이 지나간 경우의 안전장치
+    document.addEventListener('DOMContentLoaded', checkEntering);
 })();

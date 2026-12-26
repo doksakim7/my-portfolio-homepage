@@ -141,10 +141,23 @@ body {
     }
 }
 
-/* 아주 좁은 화면은 홈 아이콘과 겹치지 않게 확대 없이 위로만 이동 */
+/* 아주 좁은 화면: 여백·간격·아이콘을 조금 줄여 메뉴 자리를 확보 */
 @media (max-width: 360px) {
-    .top-menu a[aria-current="page"] {
-        transform: translateY(-2px);
+    .top-bar {
+        padding: 0 8px;
+    }
+
+    .top-menu {
+        gap: 8px;
+    }
+
+    #home img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .top-menu a[aria-current="page"]:focus-visible {
+        outline-offset: 4px;    /* 초점 테두리가 화면 밖으로 나가지 않게 */
     }
 }
 
