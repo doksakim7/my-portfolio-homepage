@@ -33,8 +33,8 @@ HTML, CSS, JavaScript를 활용하는 프론트엔드 수업 과제로 시작하
 | 페이지      | 파일                     | 구성                                                   |
 | ----------- | ------------------------ | ------------------------------------------------------ |
 | Home        | `index.html`             | 자기소개 요약, 최근 근황, 대표 프로젝트와 사진         |
-| About       | `pages/about.html`       | 교육 및 활동, 학력 및 수상 내역, 자격 및 어학, 기술 스택    |
-| Projects    | `pages/projects.html`    | 프로젝트 3개의 담당 역할, 주요 구현, 한계와 개선       |
+| About       | `pages/about.html`       | 개발을 시작한 계기, 교육·활동, 학력·수상, 자격·어학, 기술 스택 |
+| Projects    | `pages/projects.html`    | 진행 중·예정 프로젝트, 대표 프로젝트 3개의 상세 소개   |
 | Photography | `pages/photography.html` | 사진 동아리 전시 작품과 포스터, 그 밖의 사진 갤러리    |
 | Contact     | `pages/contact.html`     | 이메일·GitHub 안내와 문의 작성 폼(입력 체험)           |
 
