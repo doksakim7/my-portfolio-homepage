@@ -80,12 +80,44 @@ body {
     text-decoration: none;  /* 밑줄 제거 */
     /* 메뉴 글자 줄바꿈 방지 (너비가 부족하면 넘칠 수 있음) */
     white-space: nowrap;
+    transition: transform 0.18s ease, color 0.18s ease;
 }
 
 /* 마우스 올림 또는 초점 표시가 필요한 링크에 밑줄 */
 .top-menu a:hover,
 .top-menu a:focus-visible {
     text-decoration: underline;
+}
+
+/* 현재 페이지 메뉴: 강조색, 살짝 떠 있는 느낌 (transform이라 다른 메뉴는 안 밀림) */
+.top-menu a[aria-current="page"] {
+    position: relative;                 /* 밑줄(::after)의 기준 */
+    color: #8ab4f8;
+    text-decoration: none;              /* hover 밑줄과 겹치지 않게 */
+    text-shadow: 0 2px 6px rgba(138, 180, 248, 0.25);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.top-menu a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 2px;
+    background: currentColor;
+}
+
+/* 현재 메뉴는 밑줄이 늘 있으므로 키보드 초점은 테두리로 표시 */
+.top-menu a[aria-current="page"]:focus-visible {
+    outline: 2px solid #8ab4f8;
+    outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .top-menu a {
+        transition: none;
+    }
 }
 
 /* 반응형 설정: 브라우저 표시 영역 너비가 480px 이하일 때 적용 */
@@ -99,9 +131,20 @@ body {
         font-size: 13px;
     }
 
+    .top-menu a[aria-current="page"] {
+        transform: translateY(-2px) scale(1.03);    /* 좁은 화면은 확대를 줄임 */
+    }
+
     #home img {
         width: 40px;
         height: 40px;
+    }
+}
+
+/* 아주 좁은 화면은 홈 아이콘과 겹치지 않게 확대 없이 위로만 이동 */
+@media (max-width: 360px) {
+    .top-menu a[aria-current="page"] {
+        transform: translateY(-2px);
     }
 }
 
