@@ -1,5 +1,26 @@
 /* 자기소개 페이지 전용 */
 
+/* 개발을 시작한 계기 카드 */
+.start-story p {
+    line-height: 1.7;
+}
+
+.start-story p:last-child {
+    margin-bottom: 0;       /* 카드 아래 여백 중복 방지 */
+}
+
+/* 주제 전환선 */
+.start-story hr {
+    margin: 24px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+/* 구분선 아래 제목의 여백 중복 방지 */
+.start-story hr + h2 {
+    margin-top: 0;
+}
+
 /* 자기소개 표 */
 .info-table {
     width: 100%;

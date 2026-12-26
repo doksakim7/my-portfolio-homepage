@@ -1,5 +1,68 @@
 /* 프로젝트 페이지 전용 */
 
+/* 카드 안에 들어간 묶음 제목 */
+.group-title {
+    margin: 0 0 24px;
+}
+
+/* 묶음 제목보다 작은 프로젝트 이름 */
+.plan-card h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+/* 대표 프로젝트: 안쪽 카드는 더 어두운 배경으로 구분 */
+.project-group .card {
+    background: var(--bg);
+}
+
+.project-group .card:last-child {
+    margin-bottom: 0;
+}
+
+.project-group h3 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.project-group h4 {
+    font-size: 16px;
+}
+
+/* 좁은 화면에서는 겹친 여백 줄이기 */
+@media (max-width: 480px) {
+    .project-group,
+    .project-group .card {
+        padding: 16px;
+    }
+}
+
+/* 진행 상태 표시 */
+.status {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* 진행 중·예정 카드: 자기소개 첫 카드와 같은 형태 */
+.plan-card p {
+    line-height: 1.7;
+}
+
+.plan-card p:last-child {
+    margin-bottom: 0;
+}
+
+.plan-card hr {
+    margin: 24px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
 /* 상세 설명 펼치기 목록 */
 .detail summary {
     cursor: pointer;
@@ -18,17 +81,22 @@
 
 /* 이모지 로고: 다른 프로젝트 로고와 크기 맞추기 */
 .project-emoji {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
+    display: inline-block;
     width: 40px;
     height: 40px;
+    line-height: 40px;      /* 칸 높이와 같게 해 세로 가운데 정렬 */
+    text-align: center;
     background: #fff;
     font-size: 28px;
 }
 
+/* 장식용 이모지 표시 */
+.project-emoji::before {
+    content: "☕";
+}
+
 /* 이모지에는 밑줄을 빼고 제목 글자에만 긋기 */
-.project-link:has(.project-emoji) {
+.project-link[href$="/Personal-Coffee-Project"] {
     text-decoration: none;
 }
 
