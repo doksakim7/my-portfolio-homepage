@@ -267,6 +267,78 @@ main a,
     overflow-x: clip;
 }
 
+/* 맨 아래 도착: 스크롤을 옮기기 전에 위쪽이 보이지 않게 */
+.page-waiting main,
+.page-waiting footer {
+    visibility: hidden;
+}
+
+/* 이전 페이지가 있으면 맨 위에서 당겨 새로고침하는 동작과 겹치지 않게 (튕김은 유지) */
+.has-prev-page {
+    overscroll-behavior-y: contain;
+}
+
+/* ===== 문서 끝 안내와 진행 막대 (js/common.js가 만듦) ===== */
+.scroll-hint {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    padding: 8px 18px 10px;
+    border: 1px solid #333;
+    border-radius: 999px;
+    background: #1e1e1e;
+    color: #8ab4f8;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;           /* 진행 막대를 둥근 모양 안에 */
+    visibility: hidden;         /* 끝에 닿기 전에는 숨김 (초점도 안 감) */
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.scroll-hint-prev {
+    top: 80px;                  /* 상단바 아래 */
+}
+
+.scroll-hint-next {
+    bottom: 16px;
+}
+
+.scroll-hint.is-visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.scroll-hint-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #8ab4f8;
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+}
+
+/* 아래 안내가 푸터 글자를 가리지 않게 자리 확보 */
+.has-next-page footer {
+    padding-bottom: 72px;
+}
+
+.page-turning .scroll-hint,
+.page-waiting .scroll-hint {
+    visibility: hidden;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+        transition: none;
+    }
+}
+
 @keyframes page-leave-forward {
     from {
         transform: perspective(2400px) rotateY(0deg);
