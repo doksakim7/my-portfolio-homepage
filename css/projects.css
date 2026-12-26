@@ -29,14 +29,6 @@
     font-size: 16px;
 }
 
-/* 좁은 화면에서는 겹친 여백 줄이기 */
-@media (max-width: 480px) {
-    .project-group,
-    .project-group .card {
-        padding: 16px;
-    }
-}
-
 /* 진행 상태 표시 */
 .status {
     display: inline-block;
@@ -46,6 +38,12 @@
     border-radius: 999px;
     font-size: 13px;
     font-weight: normal;
+    color: var(--sub-text);
+}
+
+/* '제목을 누르면' 안내: 첫 소제목 바로 아래 문단 */
+.project-group h4:first-of-type + p {
+    color: var(--sub-text);
 }
 
 /* 진행 중·예정 카드: 자기소개 첫 카드와 같은 형태 */
@@ -102,4 +100,43 @@
 
 .project-link .project-name {
     text-decoration: underline;
+}
+
+/* 모바일: 제목 크기와 겹친 카드 여백 줄이기 */
+@media (max-width: 600px) {
+    .project-group,
+    .project-group .card {
+        padding: 14px;
+    }
+
+    .group-title {
+        margin-bottom: 16px;
+    }
+
+    .project-group h3 {
+        font-size: clamp(16px, 4.6vw, 18px);
+    }
+
+    .plan-card h3 {
+        font-size: clamp(15px, 4.5vw, 17px);
+    }
+
+    .project-link {
+        gap: 8px;
+    }
+
+    .project-group h4 {
+        font-size: 15px;
+    }
+
+    .status {
+        display: block;     /* 배지는 제목 아랫줄에 */
+        width: fit-content;
+        margin: 4px 0 0;
+        font-size: clamp(11px, 3.3vw, 12px);
+    }
+
+    .plan-card hr {
+        margin: 18px 0;
+    }
 }

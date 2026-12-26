@@ -18,3 +18,28 @@
     color: #222;        /* 밝은 액자 위에는 어두운 글자 */
     text-align: center;
 }
+
+/* 모바일: 첫 제목을 한 줄에, 작은 제목은 그보다 작게 */
+@media (max-width: 600px) {
+    .intro h1 {
+        /* 제목 너비는 글자 크기의 약 16배, 여백·스크롤바 48px 제외 */
+        font-size: clamp(16px, calc((100vw - 48px) / 16.5), 26px);
+    }
+
+    main h2 {
+        font-size: clamp(16px, 4.5vw, 20px);
+    }
+
+    main h3 {
+        font-size: clamp(15.5px, 4.3vw, 17px);
+    }
+
+    .featured-photo {
+        padding: 8px 8px 0;
+    }
+
+    .featured-photo figcaption {
+        padding: 8px 0;
+        font-size: 14px;
+    }
+}

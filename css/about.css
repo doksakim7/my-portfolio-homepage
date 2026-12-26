@@ -63,3 +63,24 @@
         padding-top: 0;
     }
 }
+
+/* 모바일: 표 글자와 구분선 여백 */
+@media (max-width: 600px) {
+    .info-table {
+        font-size: 14px;
+    }
+
+    .info-table td,
+    .info-table th {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .start-story hr {
+        margin: 18px 0;
+    }
+
+    .start-story hr + h2 {
+        margin-top: 0;
+    }
+}
