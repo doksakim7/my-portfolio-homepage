@@ -1,0 +1,183 @@
+/* 사진 확대 보기 (홈·사진 소개 페이지) */
+
+/* 사진 링크: 확대할 수 있다는 커서, 홈 사진은 액자 너비를 그대로 */
+.featured-photo > a {
+    display: block;
+}
+
+.featured-photo > a,
+a.photo-frame,
+.photo-frame > a {
+    cursor: zoom-in;
+}
+
+/* 열려 있는 동안 배경 스크롤 막기 */
+html.viewer-open {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* 화면 전체: 닫기 버튼 / 사진 / 설명 */
+.photo-viewer {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;         /* 모바일 주소창을 뺀 높이 */
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 12px;
+    border: 0;
+    background: rgba(18, 18, 18, 0.96);
+    color: var(--body-text);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.photo-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;   /* 화살표 / 사진 / 화살표 */
+    gap: 12px 8px;
+}
+
+.photo-viewer::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* 손가락으로 누르기 쉬운 48px 버튼 */
+.viewer-close {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+    background: var(--bar-bg);
+    color: var(--heading);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* 이전·다음 화살표: 설명 길이가 달라도 움직이지 않게 화면 세로 가운데에 고정 */
+.viewer-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 56px;
+    padding: 0;
+    background: var(--bar-bg);
+    color: var(--heading);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.viewer-prev {
+    left: 12px;
+}
+
+.viewer-next {
+    right: 12px;
+}
+
+.viewer-arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* 남은 공간 안에서 비율대로, 자르지 않고 전체 표시 */
+.viewer-stage {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    container-type: size;
+}
+
+/* 어두운 사진도 배경과 구분되도록 얇은 흰 테두리 (크기에서 테두리 두께 제외) */
+.viewer-stage img {
+    max-width: calc(100cqw - 4px);
+    max-height: calc(100cqh - 4px);
+    border: 2px solid #f2f2f2;
+}
+
+/* 긴 설명은 설명 칸 안에서만 스크롤 */
+.viewer-caption {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    max-height: 32vh;
+    max-height: 32dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px;
+    text-align: center;
+}
+
+.viewer-caption h3,
+.viewer-caption p {
+    margin: 0 0 8px;
+}
+
+/* 좁은 화면: 사진 폭을 위해 화살표를 조금 좁게 (누르는 영역 44px) */
+@media (max-width: 480px) {
+    .photo-viewer {
+        padding: 12px 8px;
+    }
+
+    .photo-viewer[open] {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        column-gap: 4px;
+    }
+
+    .viewer-arrow {
+        width: 44px;
+    }
+
+    .viewer-prev {
+        left: 8px;
+    }
+
+    .viewer-next {
+        right: 8px;
+    }
+}
+
+/* 눕힌 휴대폰처럼 낮은 화면: 설명을 사진 옆에 */
+@media (orientation: landscape) and (max-height: 500px) {
+    .photo-viewer[open] {
+        grid-template-columns: 48px minmax(0, 1fr) 48px minmax(0, 32%);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    /* 낮은 화면은 행 높이가 일정하므로 격자 칸에 배치 */
+    .viewer-arrow {
+        position: static;
+        transform: none;
+        grid-row: 2;
+        align-self: center;
+        width: 100%;
+    }
+
+    .viewer-prev {
+        grid-column: 1;
+    }
+
+    .viewer-next {
+        grid-column: 3;
+    }
+
+    .viewer-caption {
+        grid-column: 4;
+        grid-row: 2;
+        align-self: center;
+        max-height: 100%;
+    }
+}
