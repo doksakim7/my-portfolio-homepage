@@ -335,6 +335,22 @@
         return false;
     }
 
+    // 사진 확대 화면(js/photo-viewer.js)이 열려 있는지
+    function isViewerOpen() {
+        return root.classList.contains('viewer-open');
+    }
+
+    // 확대 화면을 열고 닫을 때 쌓인 스크롤 입력을 비우기
+    function resetScrollInput() {
+        resetProgress();
+        setBar('next', 0);
+        setBar('prev', 0);
+        wheelSide = null;
+        touchStart = null;
+        stream = { peak: 0, low: Infinity, surge: 0 };  // 남은 관성을 '다시 쓸기'로 보지 않게
+        lastWheelTime = performance.now();              // 이어지는 관성은 새 동작이 아님
+    }
+
     // 동작을 시작하는 순간 그 방향의 끝에 이미 머물러 있어야 자격이 있음
     function canStartScrollTurn(event, side) {
         checkEntering();
@@ -417,6 +433,14 @@
             || isSwipeAgain(amount);
         lastWheelTime = event.timeStamp;
 
+        // 사진 확대 중의 입력은 쌓지 않음 (닫은 뒤 남은 관성도 같은 동작으로 처리)
+        if (isViewerOpen()) {
+            stream = { peak: amount, low: amount, surge: 0 };
+            wheelSide = null;
+            resetProgress();
+            return;
+        }
+
         if (isNewGesture) {
             stream = { peak: amount, low: amount, surge: 0 };
         }
@@ -447,6 +471,11 @@
 
     // 터치: 끝에서 손을 새로 대고 쓸어 넘긴 뒤 떼면 이동
     function handleTouchStart(event) {
+        if (isViewerOpen()) {
+            touchStart = null;
+            return;
+        }
+
         const touch = event.touches[0];
         const single = event.touches.length === 1;
         const next = single && canStartScrollTurn(event, 'next');
@@ -593,6 +622,8 @@
     });
 
     document.addEventListener('click', handleClick);
+    document.addEventListener('photo-viewer-open', resetScrollInput);
+    document.addEventListener('photo-viewer-close', resetScrollInput);
 
     // passive: 기본 스크롤·확대를 막지 않고 지켜보기만 함
     const passive = { passive: true };
