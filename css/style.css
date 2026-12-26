@@ -8,6 +8,9 @@
     --bar-bg: #1e1e1e;    /* 상단바 배경 */
     --text: #eaeaea;      /* 글자색 (흰색 계열) */
     --line: #333;         /* 구분선 */
+    --heading: #f2f2f2;   /* 제목, 표 헤더, 폼 라벨 */
+    --body-text: #c7c7c7; /* 본문 */
+    --sub-text: #a6a6a6;  /* 날짜, 보조 설명 */
 }
 
 /* 페이지 기본 여백과 색 */
@@ -15,8 +18,20 @@ body {
     margin: 0;
     padding-top: 72px;  /* 상단바 높이만큼 비우기 */
     background: var(--bg);
-    color: var(--text);
+    color: var(--body-text);
     word-break: keep-all;
+}
+
+/* 제목 계열 (안의 링크는 링크 색 유지) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+summary,
+th {
+    color: var(--heading);
 }
 
 /* 상단바 전체를 화면 위에 고정 */
@@ -391,5 +406,83 @@ main a,
     .page-enter-forward main,
     .page-enter-backward main {
         animation: none;
+    }
+}
+
+/* 모바일용 요약은 PC에서 숨김 */
+.intro-short {
+    display: none;
+}
+
+/* ===== 모바일 글자·여백 (600px 이하) ===== */
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    small {
+        font-size: 13px;
+    }
+
+    main {
+        padding: 0 16px 48px;
+    }
+
+    .intro {
+        padding: 52px 0 36px;       /* 위쪽은 '더 올리면' 안내 자리 */
+    }
+
+    .card {
+        margin-bottom: 16px;
+        padding: 18px;
+    }
+
+    .contact {
+        padding: 24px 16px 48px;    /* 푸터 */
+    }
+
+    /* 제목·짧은 소개: 단어 중간에서 끊지 않고 줄 길이를 고르게 */
+    h1,
+    h2,
+    h3,
+    .intro p {
+        word-break: keep-all;
+        overflow-wrap: anywhere;    /* 아주 긴 단어는 넘치지 않게 */
+        text-wrap: balance;
+    }
+
+    /* 소개 문구는 원문 대신 2줄 요약 */
+    .intro-full {
+        display: none;
+    }
+
+    .intro-short {
+        display: block;
+        font-size: clamp(14px, 4vw, 15px);
+        line-height: 1.7;
+    }
+
+    .intro-short span {
+        display: block;
+    }
+
+    .has-next-page footer {
+        padding-bottom: 64px;       /* 아래 안내 자리 */
+    }
+
+    .scroll-hint {
+        font-size: 13px;
     }
 }

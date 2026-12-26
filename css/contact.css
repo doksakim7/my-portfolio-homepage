@@ -94,7 +94,14 @@
 .contact-form input[type="file"] + small {
     display: block;
     margin-top: 6px;
-    opacity: 0.7;
+    color: var(--sub-text);
+}
+
+/* 주요 라벨과 미리보기 항목명은 제목 색 (선택지 라벨은 본문 색) */
+.contact-form legend,
+.contact-form label[for],
+.preview-list dt {
+    color: var(--heading);
 }
 
 .required {
@@ -104,7 +111,7 @@
 
 .optional {
     font-size: 13px;
-    opacity: 0.7;
+    color: var(--sub-text);
 }
 
 .form-buttons {
@@ -146,15 +153,10 @@
     margin: 6px 0 0;
     font-size: 13px;
     text-align: right;
-    opacity: 0.7;
+    color: var(--sub-text);
 }
 
 /* 글자 수 상태: 정상은 초록, 부족은 빨강 */
-.char-count.is-valid,
-.char-count.is-short {
-    opacity: 1;
-}
-
 .char-count.is-valid {
     color: #81c995;
 }
@@ -168,11 +170,6 @@
     margin: 6px 0 0;
     font-size: 13px;
     text-align: right;
-}
-
-.field-hint.is-valid,
-.field-hint.is-short {
-    opacity: 1;
 }
 
 .field-hint.is-valid,
@@ -250,7 +247,7 @@
 .field-hint {
     display: block;
     margin-top: 6px;
-    opacity: 0.7;
+    color: var(--sub-text);
 }
 
 .file-remove {
@@ -312,5 +309,23 @@
 
     .form-buttons {
         flex-direction: column;
+    }
+}
+
+/* 모바일: 안내는 작게, 입력창은 16px 유지 (iOS 자동 확대 방지) */
+@media (max-width: 600px) {
+    .form-notice {
+        font-size: 14px;
+    }
+
+    .contact-form fieldset {
+        margin-bottom: 18px;
+        padding: 14px;
+    }
+
+    .contact-form input:not([type="radio"], [type="checkbox"], [type="file"]),
+    .contact-form select,
+    .contact-form textarea {
+        font-size: 16px;
     }
 }
