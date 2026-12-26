@@ -141,10 +141,23 @@ body {
     }
 }
 
-/* 아주 좁은 화면은 홈 아이콘과 겹치지 않게 확대 없이 위로만 이동 */
+/* 아주 좁은 화면: 여백·간격·아이콘을 조금 줄여 메뉴 자리를 확보 */
 @media (max-width: 360px) {
-    .top-menu a[aria-current="page"] {
-        transform: translateY(-2px);
+    .top-bar {
+        padding: 0 8px;
+    }
+
+    .top-menu {
+        gap: 6px;
+    }
+
+    #home img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .top-menu a[aria-current="page"]:focus-visible {
+        outline-offset: 2px;    /* 초점 테두리가 옆 메뉴·화면 밖에 닿지 않게 */
     }
 }
 
@@ -252,6 +265,78 @@ main a,
 
 .page-turning body {
     overflow-x: clip;
+}
+
+/* 맨 아래 도착: 스크롤을 옮기기 전에 위쪽이 보이지 않게 */
+.page-waiting main,
+.page-waiting footer {
+    visibility: hidden;
+}
+
+/* 이전 페이지가 있으면 맨 위에서 당겨 새로고침하는 동작과 겹치지 않게 (튕김은 유지) */
+.has-prev-page {
+    overscroll-behavior-y: contain;
+}
+
+/* ===== 문서 끝 안내와 진행 막대 (js/common.js가 만듦) ===== */
+.scroll-hint {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    padding: 8px 18px 10px;
+    border: 1px solid #333;
+    border-radius: 999px;
+    background: #1e1e1e;
+    color: #8ab4f8;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;           /* 진행 막대를 둥근 모양 안에 */
+    visibility: hidden;         /* 끝에 닿기 전에는 숨김 (초점도 안 감) */
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.scroll-hint-prev {
+    top: 80px;                  /* 상단바 아래 */
+}
+
+.scroll-hint-next {
+    bottom: 16px;
+}
+
+.scroll-hint.is-visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.scroll-hint-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #8ab4f8;
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+}
+
+/* 아래 안내가 푸터 글자를 가리지 않게 자리 확보 */
+.has-next-page footer {
+    padding-bottom: 72px;
+}
+
+.page-turning .scroll-hint,
+.page-waiting .scroll-hint {
+    visibility: hidden;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+        transition: none;
+    }
 }
 
 @keyframes page-leave-forward {
