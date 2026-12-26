@@ -141,7 +141,175 @@
     cursor: not-allowed;
 }
 
+/* 본문 글자 수 */
+.char-count {
+    margin: 6px 0 0;
+    font-size: 13px;
+    text-align: right;
+    opacity: 0.7;
+}
+
+/* 글자 수 상태: 정상은 초록, 부족은 빨강 */
+.char-count.is-valid,
+.char-count.is-short {
+    opacity: 1;
+}
+
+.char-count.is-valid {
+    color: #81c995;
+}
+
+.char-count.is-short {
+    color: #f28b82;
+}
+
+/* 이메일 형식 상태 */
+.field-status {
+    margin: 6px 0 0;
+    font-size: 13px;
+    text-align: right;
+}
+
+.field-hint.is-valid,
+.field-hint.is-short {
+    opacity: 1;
+}
+
+.field-hint.is-valid,
+.field-status.is-valid {
+    color: #81c995;
+}
+
+.field-hint.is-short,
+.field-status.is-short {
+    color: #f28b82;
+}
+
+/* 국가번호 선택과 전화번호를 한 줄로 배치 */
+.tel-row {
+    display: flex;
+    gap: 8px;
+}
+
+.contact-form .tel-row select {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 50%;
+}
+
+.contact-form .tel-row input[type="tel"] {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 아이디 @ 도메인 칸과 주소 선택을 한 줄로 배치 */
+.email-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-form .email-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-form .email-row select {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 50%;
+}
+
+.contact-form .email-row input:read-only {
+    opacity: 0.7;           /* 목록에서 고른 도메인은 수정 불가 표시 */
+}
+
+.contact-form .email-row select[hidden] {
+    display: none;
+}
+
+/* 파일 선택 버튼: 빨간 테두리 */
+.contact-form input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 4px 12px;
+    border: 1px solid #f28b82;
+    border-radius: 6px;
+    background: transparent;
+    color: #f28b82;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.limit-warning {
+    margin: 4px 0 0;
+    font-size: 13px;
+    text-align: right;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+.file-remove {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid #c5221f;
+    border-radius: 6px;
+    background: #c5221f;    /* 삭제 버튼은 빨간 배경 */
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 검증 안내 */
+.form-error {
+    color: #f28b82;
+}
+
+/* 미리보기: 고정 상단바에 가리지 않게 */
+.preview-card {
+    scroll-margin-top: 88px;
+}
+
+.preview-list dt {
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.preview-list dd {
+    margin: 4px 0 0;
+    white-space: pre-wrap;      /* 본문 줄바꿈 유지 */
+    overflow-wrap: anywhere;    /* 긴 이메일·파일명 줄바꿈 */
+}
+
 @media (max-width: 480px) {
+    /* 좁은 화면에서는 전화번호 칸이 잘리지 않게 위아래로 배치 */
+    .tel-row,
+    .email-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contact-form .tel-row select,
+    .contact-form .email-row select {
+        width: 100%;
+        max-width: none;
+    }
+
+    .contact-form .tel-row input[type="tel"],
+    .contact-form .email-row input[type="text"] {
+        flex: none;
+    }
+
+    .email-row > span {
+        text-align: center;
+    }
+
     .form-buttons {
         flex-direction: column;
     }
